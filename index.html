@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf5ff">
+  <meta name="description" content="Funpaybot — зимняя площадка для оформления и отслеживания сделок с Telegram-подарками.">
+  <title>Funpaybot — зимний маркетплейс</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>❄</span></div>
+        <div>
+          <div class="brand-name">Funpaybot</div>
+          <div class="brand-subtitle">Зимний маркетплейс</div>
+        </div>
+      </div>
+      <button class="avatar" id="header-avatar" type="button" aria-label="Профиль">F</button>
+    </header>
+
+    <main id="pages">
+      <section class="page active" id="page-deals" data-page="deals">
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="pulse-dot"></span> ЗИМНИЙ СЕЗОН</span>
+            <h1>Подарки находят<br>своих владельцев <span>❄</span></h1>
+            <p>Создавай карточки и следи за этапами сделки в одном месте.</p>
+            <button class="hero-button" id="hero-create" type="button">＋ Создать сделку</button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="gift-box"><div class="gift-ribbon"></div><div class="gift-bow"></div></div>
+            <span class="flake flake-a">✳</span><span class="flake flake-b">❄</span><span class="flake flake-c">✧</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="section-kicker">ТВОЯ ПЛОЩАДКА</span><h2>Мои сделки</h2></div>
+          <button class="text-button" data-action="my_deals" type="button">Открыть все <span>→</span></button>
+        </div>
+
+        <div class="action-grid">
+          <button class="action-card action-primary" id="create-card" type="button">
+            <span class="action-icon">＋</span><span class="action-title">Создать сделку</span><span class="action-note">Продать подарок</span>
+          </button>
+          <button class="action-card" id="join-card" type="button">
+            <span class="action-icon blue">↘</span><span class="action-title">Присоединиться</span><span class="action-note">Есть код сделки</span>
+          </button>
+        </div>
+
+        <div class="deal-summary card-surface">
+          <div class="summary-top"><div><span class="section-kicker">АКТИВНОСТЬ</span><h3>Твои сделки</h3></div><span class="snow-badge">❄</span></div>
+          <div class="summary-empty">
+            <div class="empty-icon">▱</div>
+            <strong>Сделки появятся здесь</strong>
+            <span>Создай новую или присоединись по коду продавца.</span>
+          </div>
+          <div class="summary-actions">
+            <button class="small-button" data-action="my_deals" type="button">Активные</button>
+            <button class="small-button secondary" data-action="my_deals" type="button">История сделок</button>
+          </div>
+        </div>
+
+        <div class="notice-card"><span class="notice-icon">🛡</span><div><strong>Сделки под контролем</strong><p>Бот фиксирует статусы и помогает передать спор администратору. Оплата и хранение денег не подключены.</p></div></div>
+      </section>
+
+      <section class="page" id="page-wallet" data-page="wallet">
+        <div class="page-heading"><span class="section-kicker">ФИНАНСЫ</span><h1>Кошелёк</h1><p>Платёжные функции пока отключены.</p></div>
+        <div class="wallet-hero">
+          <div class="wallet-snow">❄</div>
+          <div class="wallet-label">FUNPAYBOT WALLET</div>
+          <div class="wallet-value">Не подключён</div>
+          <div class="wallet-caption">Баланс не ведётся и средства не хранятся</div>
+          <div class="wallet-chip"></div>
+        </div>
+        <div class="wallet-warning card-surface"><span class="notice-icon">🔒</span><div><strong>Денежные операции недоступны</strong><p>Пополнение, вывод и эскроу появятся только после подключения подходящей платёжной организации и законной схемы расчётов. Не отправляй деньги по реквизитам из переписки.</p></div></div>
+        <div class="section-heading"><div><span class="section-kicker">СЕРВИС</span><h2>Статус кошелька</h2></div></div>
+        <div class="setting-row card-surface"><span class="setting-icon">💳</span><div><strong>Платёжный провайдер</strong><small>Не подключён</small></div><span class="status-pill off">Отключён</span></div>
+        <div class="setting-row card-surface"><span class="setting-icon">🧊</span><div><strong>Хранение средств</strong><small>Функция не активна</small></div><span class="status-pill off">Недоступно</span></div>
+      </section>
+
+      <section class="page" id="page-leaders" data-page="leaders">
+        <div class="leader-hero"><div class="leader-spark">✦</div><span class="section-kicker">СООБЩЕСТВО</span><h1>Лидеры<br>площадки</h1><p>Рейтинг участников по подтверждённым завершённым сделкам.</p><div class="leader-pedestal"><span>🏆</span></div></div>
+        <div class="card-surface leader-empty"><div class="empty-icon">♛</div><strong>Рейтинг готовится</strong><p>Пока недостаточно проверенных данных для честного списка участников. Мы не показываем выдуманные рейтинги и обороты.</p></div>
+      </section>
+
+      <section class="page" id="page-profile" data-page="profile">
+        <div class="page-heading"><span class="section-kicker">ТВОЙ АККАУНТ</span><h1>Профиль</h1><p>Настройки и репутация участника.</p></div>
+        <div class="profile-card">
+          <div class="profile-card-top"><span class="profile-brand">FUNPAYBOT</span><span class="verified-mark">✧</span></div>
+          <div class="profile-main"><div class="profile-avatar" id="profile-avatar">F</div><div><h2 id="profile-name">Гость</h2><p id="profile-username">Открой приложение из Telegram</p></div></div>
+          <div class="profile-bottom"><div><span>СТАТИСТИКА</span><strong>В чате бота</strong></div><div class="profile-seal">❄</div></div>
+        </div>
+        <div class="profile-actions">
+          <button class="profile-action card-surface" data-action="profile" type="button"><span class="setting-icon">📊</span><span><strong>Моя статистика</strong><small>Сделки, отзывы и рейтинг</small></span><b>›</b></button>
+          <button class="profile-action card-surface" data-action="support" type="button"><span class="setting-icon">💬</span><span><strong>Поддержка</strong><small>Задать вопрос администратору</small></span><b>›</b></button>
+          <button class="profile-action card-surface" id="rules-button" type="button"><span class="setting-icon">📘</span><span><strong>Правила безопасности</strong><small>Как пользоваться площадкой</small></span><b>›</b></button>
+        </div>
+        <p class="profile-footnote">Funpaybot — независимый проект. Не является официальным сервисом FunPay или Playerok.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-tab="deals" type="button"><span>▤</span><small>Сделки</small></button>
+      <button class="nav-item" data-tab="wallet" type="button"><span>▣</span><small>Кошелёк</small></button>
+      <button class="nav-item" data-tab="leaders" type="button"><span>♛</span><small>Лидеры</small></button>
+      <button class="nav-item" data-tab="profile" type="button"><span>♙</span><small>Профиль</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="deal-modal" aria-hidden="true">
+    <section class="deal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть">×</button>
+      <span class="section-kicker">НОВАЯ ОПЕРАЦИЯ</span>
+      <h2 id="modal-title">Создать сделку</h2>
+      <p class="modal-subtitle">Выбери, что хочешь сделать.</p>
+      <div class="mode-switch" id="mode-switch">
+        <button class="mode-button selected" data-mode="sell" type="button"><span>↗</span><b>Продать</b><small>Создать карточку подарка</small></button>
+        <button class="mode-button" data-mode="buy" type="button"><span>↙</span><b>Купить</b><small>Присоединиться по коду</small></button>
+      </div>
+      <form id="sell-form" class="form-panel">
+        <label for="item-description">Что продаёшь?</label>
+        <input id="item-description" maxlength="200" placeholder="Например, Plush Pepe #001" autocomplete="off" required>
+        <label for="item-price">Цена, ₽</label>
+        <div class="input-with-suffix"><input id="item-price" type="number" min="1" max="99999999" step="0.01" placeholder="1500" required><span>RUB</span></div>
+        <div class="form-hint">Цена только записывается в карточку. Оплата в приложении не принимается.</div>
+        <button class="submit-button" type="submit">Создать карточку <span>→</span></button>
+      </form>
+      <form id="buy-form" class="form-panel hidden">
+        <label for="deal-code">Код сделки</label>
+        <input id="deal-code" maxlength="12" placeholder="Например, D35A38" autocomplete="off" required>
+        <div class="form-hint">Попроси у продавца ссылку или код. Перед присоединением проверь описание и условия сделки.</div>
+        <button class="submit-button" type="submit">Открыть сделку <span>→</span></button>
+      </form>
+      <div class="modal-security"><span>❄</span> Не передавай пароли, коды входа и seed-фразы.</div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
