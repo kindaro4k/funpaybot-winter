@@ -24,7 +24,38 @@
     </header>
 
     <main id="pages">
-      <section class="page active" id="page-deals" data-page="deals">
+      <section class="page active" id="page-market" data-page="market">
+        <div class="market-hero">
+          <div class="market-hero-copy">
+            <span class="section-kicker">❄ ЗИМНИЙ КАТАЛОГ</span>
+            <h1>Найди свой<br><span>особенный подарок</span></h1>
+            <p>Выбирай подарок для покупки или создай предложение на продажу.</p>
+          </div>
+          <div class="market-hero-art" aria-hidden="true"><span>🎁</span><i>❄</i><b>✧</b></div>
+        </div>
+
+        <div class="market-heading">
+          <div><span class="section-kicker">КАТАЛОГ</span><h2>Подарки Telegram</h2></div>
+          <span class="catalog-count" id="catalog-count">12 вариантов</span>
+        </div>
+        <label class="catalog-search" for="gift-search">
+          <span>⌕</span>
+          <input id="gift-search" type="search" placeholder="Поиск подарка: Pepe, Rose..." autocomplete="off">
+          <button id="clear-search" type="button" aria-label="Очистить поиск">×</button>
+        </label>
+        <div class="filter-row" id="gift-filters" aria-label="Категории подарков">
+          <button class="filter-chip selected" data-filter="all" type="button">Все</button>
+          <button class="filter-chip" data-filter="popular" type="button">Популярные</button>
+          <button class="filter-chip" data-filter="collectible" type="button">Коллекционные</button>
+          <button class="filter-chip" data-filter="flower" type="button">Цветы</button>
+          <button class="filter-chip" data-filter="symbol" type="button">Символы</button>
+        </div>
+        <div class="catalog-meta"><span id="catalog-result-label">Выбери подарок</span><span>Названия — для поиска и выбора</span></div>
+        <div class="gift-grid" id="gift-grid" aria-live="polite"></div>
+        <div class="catalog-note"><span>🧊</span><div><strong>Как работает каталог</strong><p>Здесь можно выбрать тип подарка. Чтобы купить, понадобится код активной сделки продавца. Публичные объявления и цены других продавцов пока не подключены.</p></div></div>
+      </section>
+
+      <section class="page" id="page-deals" data-page="deals">
         <div class="hero-card">
           <div class="hero-glow"></div>
           <div class="hero-copy">
@@ -107,7 +138,8 @@
     </main>
 
     <nav class="bottom-nav" aria-label="Основная навигация">
-      <button class="nav-item active" data-tab="deals" type="button"><span>▤</span><small>Сделки</small></button>
+      <button class="nav-item active" data-tab="market" type="button"><span>⌕</span><small>Маркет</small></button>
+      <button class="nav-item" data-tab="deals" type="button"><span>▤</span><small>Сделки</small></button>
       <button class="nav-item" data-tab="wallet" type="button"><span>▣</span><small>Кошелёк</small></button>
       <button class="nav-item" data-tab="leaders" type="button"><span>♛</span><small>Лидеры</small></button>
       <button class="nav-item" data-tab="profile" type="button"><span>♙</span><small>Профиль</small></button>
@@ -133,9 +165,10 @@
         <button class="submit-button" type="submit">Создать карточку <span>→</span></button>
       </form>
       <form id="buy-form" class="form-panel hidden">
-        <label for="deal-code">Код сделки</label>
+        <div class="selected-gift-hint hidden" id="selected-gift-hint"></div>
+        <label for="deal-code">Код сделки продавца</label>
         <input id="deal-code" maxlength="12" placeholder="Например, D35A38" autocomplete="off" required>
-        <div class="form-hint">Попроси у продавца ссылку или код. Перед присоединением проверь описание и условия сделки.</div>
+        <div class="form-hint">Публичный список предложений пока не подключён. Попроси у продавца код или ссылку на активную сделку. Перед присоединением проверь условия.</div>
         <button class="submit-button" type="submit">Открыть сделку <span>→</span></button>
       </form>
       <div class="modal-security"><span>❄</span> Не передавай пароли, коды входа и seed-фразы.</div>
