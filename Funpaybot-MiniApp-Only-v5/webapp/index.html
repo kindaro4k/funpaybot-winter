@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf5ff">
+  <meta name="description" content="Funpaybot — зимняя площадка для оформления и отслеживания сделок с Telegram-подарками.">
+  <title>Funpaybot — зимний маркетплейс</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>❄</span></div>
+        <div>
+          <div class="brand-name">Funpaybot</div>
+          <div class="brand-subtitle">Зимний маркетплейс</div>
+        </div>
+      </div>
+      <button class="avatar" id="header-avatar" type="button" aria-label="Профиль">F</button>
+    </header>
+
+    <main id="pages">
+      <section class="page active" id="page-market" data-page="market">
+        <div class="market-hero">
+          <div class="market-hero-copy">
+            <span class="section-kicker">❄ ЗИМНИЙ КАТАЛОГ</span>
+            <h1>Найди свой<br><span>особенный подарок</span></h1>
+            <p>Выбирай подарок для покупки или создай предложение на продажу.</p>
+          </div>
+          <div class="market-hero-art" aria-hidden="true"><span>🎁</span><i>❄</i><b>✧</b></div>
+        </div>
+
+        <div class="market-heading">
+          <div><span class="section-kicker">КАТАЛОГ</span><h2>Подарки Telegram</h2></div>
+          <span class="catalog-count" id="catalog-count">12 вариантов</span>
+        </div>
+        <label class="catalog-search" for="gift-search">
+          <span>⌕</span>
+          <input id="gift-search" type="search" placeholder="Поиск подарка: Pepe, Rose..." autocomplete="off">
+          <button id="clear-search" type="button" aria-label="Очистить поиск">×</button>
+        </label>
+        <div class="filter-row" id="gift-filters" aria-label="Категории подарков">
+          <button class="filter-chip selected" data-filter="all" type="button">Все</button>
+          <button class="filter-chip" data-filter="popular" type="button">Популярные</button>
+          <button class="filter-chip" data-filter="collectible" type="button">Коллекционные</button>
+          <button class="filter-chip" data-filter="flower" type="button">Цветы</button>
+          <button class="filter-chip" data-filter="symbol" type="button">Символы</button>
+        </div>
+        <div class="catalog-meta"><span id="catalog-result-label">Выбери подарок</span><span>Названия — для поиска и выбора</span></div>
+        <div class="gift-grid" id="gift-grid" aria-live="polite"></div>
+        <div class="catalog-note"><span>🧊</span><div><strong>Покупка и продажа внутри приложения</strong><p>Выбери подарок, посмотри активные объявления или размести своё. Все действия со сделкой выполняются в Mini App.</p></div></div>
+        <section class="market-offers-wrap" aria-live="polite">
+          <div class="section-heading"><div><span class="section-kicker">ОБЪЯВЛЕНИЯ УЧАСТНИКОВ</span><h2 id="offers-title">Что сейчас продают</h2></div><button class="text-button" id="refresh-market" type="button">Обновить ↻</button></div>
+          <div id="market-listings" class="market-listings"><div class="listing-empty">Загружаем объявления… ❄</div></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-deals" data-page="deals">
+        <div class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="pulse-dot"></span> ЗИМНИЙ СЕЗОН</span>
+            <h1>Подарки находят<br>своих владельцев <span>❄</span></h1>
+            <p>Создавай карточки и следи за этапами сделки в одном месте.</p>
+            <button class="hero-button" id="hero-create" type="button">＋ Создать сделку</button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="gift-box"><div class="gift-ribbon"></div><div class="gift-bow"></div></div>
+            <span class="flake flake-a">✳</span><span class="flake flake-b">❄</span><span class="flake flake-c">✧</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="section-kicker">ТВОЯ ПЛОЩАДКА</span><h2>Мои сделки</h2></div>
+          <button class="text-button" data-action="my_deals" type="button">Открыть все <span>→</span></button>
+        </div>
+
+        <div class="action-grid">
+          <button class="action-card action-primary" id="create-card" type="button">
+            <span class="action-icon">＋</span><span class="action-title">Продать подарок</span><span class="action-note">Разместить объявление</span>
+          </button>
+          <button class="action-card" id="join-card" type="button">
+            <span class="action-icon blue">⌕</span><span class="action-title">Найти подарок</span><span class="action-note">Открыть маркет</span>
+          </button>
+        </div>
+        <div class="my-deals-list" id="my-deals-list"><div class="listing-empty">Твои сделки появятся здесь.</div></div>
+
+        <div class="notice-card"><span class="notice-icon">🛡</span><div><strong>Сделки под контролем</strong><p>Бот фиксирует статусы и помогает передать спор администратору. Оплата и хранение денег не подключены.</p></div></div>
+      </section>
+
+      <section class="page" id="page-wallet" data-page="wallet">
+        <div class="page-heading"><span class="section-kicker">ФИНАНСЫ</span><h1>Кошелёк</h1><p>Платёжные функции пока отключены.</p></div>
+        <div class="wallet-hero">
+          <div class="wallet-snow">❄</div>
+          <div class="wallet-label">FUNPAYBOT WALLET</div>
+          <div class="wallet-value">Не подключён</div>
+          <div class="wallet-caption">Баланс не ведётся и средства не хранятся</div>
+          <div class="wallet-chip"></div>
+        </div>
+        <div class="wallet-warning card-surface"><span class="notice-icon">🔒</span><div><strong>Денежные операции недоступны</strong><p>Пополнение, вывод и эскроу появятся только после подключения подходящей платёжной организации и законной схемы расчётов. Не отправляй деньги по реквизитам из переписки.</p></div></div>
+        <div class="section-heading"><div><span class="section-kicker">СЕРВИС</span><h2>Статус кошелька</h2></div></div>
+        <div class="setting-row card-surface"><span class="setting-icon">💳</span><div><strong>Платёжный провайдер</strong><small>Не подключён</small></div><span class="status-pill off">Отключён</span></div>
+        <div class="setting-row card-surface"><span class="setting-icon">🧊</span><div><strong>Хранение средств</strong><small>Функция не активна</small></div><span class="status-pill off">Недоступно</span></div>
+      </section>
+
+      <section class="page" id="page-leaders" data-page="leaders">
+        <div class="leader-hero"><div class="leader-spark">✦</div><span class="section-kicker">СООБЩЕСТВО</span><h1>Лидеры<br>площадки</h1><p>Рейтинг участников по подтверждённым завершённым сделкам.</p><div class="leader-pedestal"><span>🏆</span></div></div>
+        <div class="card-surface leader-empty"><div class="empty-icon">♛</div><strong>Рейтинг готовится</strong><p>Пока недостаточно проверенных данных для честного списка участников. Мы не показываем выдуманные рейтинги и обороты.</p></div>
+      </section>
+
+      <section class="page" id="page-profile" data-page="profile">
+        <div class="page-heading"><span class="section-kicker">ТВОЙ АККАУНТ</span><h1>Профиль</h1><p>Настройки и репутация участника.</p></div>
+        <div class="profile-card">
+          <div class="profile-card-top"><span class="profile-brand">FUNPAYBOT</span><span class="verified-mark">✧</span></div>
+          <div class="profile-main"><div class="profile-avatar" id="profile-avatar">F</div><div><h2 id="profile-name">Гость</h2><p id="profile-username">Открой приложение из Telegram</p></div></div>
+          <div class="profile-bottom"><div><span>СТАТИСТИКА</span><strong>В Mini App</strong></div><div class="profile-seal">❄</div></div>
+        </div>
+        <div id="profile-stats" class="profile-stats card-surface"><span>Загружаем статистику…</span></div>
+        <div class="profile-actions">
+          <button class="profile-action card-surface" data-action="profile" type="button"><span class="setting-icon">📊</span><span><strong>Моя статистика</strong><small>Сделки, отзывы и рейтинг</small></span><b>›</b></button>
+          <button class="profile-action card-surface" data-action="support" type="button"><span class="setting-icon">💬</span><span><strong>Поддержка</strong><small>Задать вопрос администратору</small></span><b>›</b></button>
+          <button class="profile-action card-surface" id="rules-button" type="button"><span class="setting-icon">📘</span><span><strong>Правила безопасности</strong><small>Как пользоваться площадкой</small></span><b>›</b></button>
+        </div>
+        <p class="profile-footnote">Funpaybot — независимый проект. Не является официальным сервисом FunPay или Playerok.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-tab="market" type="button"><span>⌕</span><small>Маркет</small></button>
+      <button class="nav-item" data-tab="deals" type="button"><span>▤</span><small>Сделки</small></button>
+      <button class="nav-item" data-tab="wallet" type="button"><span>▣</span><small>Кошелёк</small></button>
+      <button class="nav-item" data-tab="leaders" type="button"><span>♛</span><small>Лидеры</small></button>
+      <button class="nav-item" data-tab="profile" type="button"><span>♙</span><small>Профиль</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="deal-modal" aria-hidden="true">
+    <section class="deal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть">×</button>
+      <span class="section-kicker">НОВОЕ ОБЪЯВЛЕНИЕ</span>
+      <h2 id="modal-title">Продать подарок</h2>
+      <p class="modal-subtitle">Выбранный подарок появится в общем каталоге объявлений.</p>
+      <form id="sell-form" class="form-panel">
+        <label for="item-description">Подарок и детали</label>
+        <input id="item-description" maxlength="200" placeholder="Например, Plush Pepe #001" autocomplete="off" required>
+        <label for="item-price">Цена, ₽</label>
+        <div class="input-with-suffix"><input id="item-price" type="number" min="1" max="99999999" step="0.01" placeholder="1500" required><span>RUB</span></div>
+        <div class="form-hint">Объявление будет опубликовано в тестовом каталоге. Оплата и хранение средств не подключены.</div>
+        <button class="submit-button" type="submit">Опубликовать объявление <span>→</span></button>
+      </form>
+      <div class="modal-security"><span>❄</span> Не передавай пароли, коды входа и seed-фразы.</div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
